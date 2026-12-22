@@ -1,0 +1,191 @@
+<header class="site-header">
+  <a class="brand" href="#home" (click)="closeMenu()">
+    <img src="assets/logo.svg" alt="" width="42" height="42" />
+    <span>
+      <strong>LOKAH</strong>
+      <small>Technologies</small>
+    </span>
+  </a>
+
+  <button
+    class="menu-toggle"
+    type="button"
+    [attr.aria-expanded]="menuOpen()"
+    aria-controls="site-nav"
+    (click)="toggleMenu()"
+  >
+    Menu
+  </button>
+
+  <nav id="site-nav" class="site-nav" [class.open]="menuOpen()">
+    <a href="#home" (click)="closeMenu()">Home</a>
+    <a href="#about" (click)="closeMenu()">About Us</a>
+    <a href="#services" (click)="closeMenu()">Services</a>
+    <a href="#contact" (click)="closeMenu()">Contact Us</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero" data-animate="hero" (mouseenter)="pauseSlider()" (mouseleave)="resumeSlider()">
+    @for (slide of slides; track slide.image; let i = $index) {
+      <article
+        class="hero-slide"
+        [class.active]="activeSlide() === i"
+        [attr.inert]="activeSlide() === i ? null : ''"
+      >
+        <img [src]="slide.image" [alt]="slide.kicker + ' at LOKAH'" />
+        <div class="hero-copy">
+          <p class="eyebrow">{{ slide.kicker }}</p>
+          <h1>{{ slide.title }}</h1>
+          <p>{{ slide.text }}</p>
+          <div class="hero-actions">
+            <a class="btn" href="#contact">Start a conversation</a>
+            <a class="btn ghost" [href]="whatsappUrl" target="_blank" rel="noopener">WhatsApp us</a>
+          </div>
+        </div>
+      </article>
+    }
+
+    <div class="hero-controls">
+      <button type="button" (click)="prev()" aria-label="Previous slide">Prev</button>
+      <div class="dots">
+        @for (slide of slides; track slide.image; let i = $index) {
+          <button
+            type="button"
+            [class.active]="activeSlide() === i"
+            [attr.aria-label]="'Show slide ' + (i + 1)"
+            (click)="goTo(i)"
+          ></button>
+        }
+      </div>
+      <button type="button" (click)="goTo((activeSlide() + 1) % slides.length)" aria-label="Next slide">
+        Next
+      </button>
+    </div>
+  </section>
+
+  <section class="intro-band" data-animate="intro">
+    <p class="eyebrow">LOKAH Technologies Private Limited</p>
+    <h2>Lokah means a world. We build the digital worlds people work and live in.</h2>
+    <p>
+      From the first sketch to a live product, we hold design, engineering, deployment, analysis,
+      product thinking, marketing, AI, and complete solutions in one studio.
+    </p>
+  </section>
+
+  <section id="about" class="about" data-animate="about">
+    <div class="about-media">
+      <img src="assets/about-studio.jpg" alt="A quiet LOKAH studio table prepared for product work" />
+      <img class="about-mark" src="assets/logo.svg" alt="LOKAH brand mark" />
+    </div>
+    <div class="about-copy">
+      <p class="eyebrow">About Us</p>
+      <h2>A software company that stays with the work after it ships.</h2>
+      <p>
+        {{ company }} is a product-minded technology studio. We sit with founders, operators, and
+        internal teams, then turn intent into systems people can trust.
+      </p>
+      <p>
+        Our practice is complete on purpose. Design without deployment is a picture. Code without
+        analysis is a guess. Marketing without a true product is noise. We keep those crafts in the
+        same room so the outcome stays coherent.
+      </p>
+      <ul class="about-points">
+        <li>One accountable team from discovery to launch</li>
+        <li>Clear writing, clear interfaces, clear operations</li>
+        <li>AI used where it earns its place</li>
+        <li>Solutions shaped around the business, then the tools</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="services" class="services" data-animate="services">
+    <div class="section-head">
+      <p class="eyebrow">Services</p>
+      <h2>Eight crafts. One continuous path.</h2>
+      <p>
+        Engage us for a single discipline or for the whole journey. The work stays joined either way.
+      </p>
+    </div>
+
+    <div class="service-layout">
+      <figure class="service-figure">
+        <img src="assets/services-still.jpg" alt="Abstract still life representing LOKAH product and marketing work" />
+      </figure>
+      <div class="service-grid">
+        @for (service of services; track service.number; let i = $index) {
+          <article class="service-card" [style.--i]="i">
+            <span>{{ service.number }}</span>
+            <h3>{{ service.name }}</h3>
+            <p>{{ service.summary }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" data-animate="contact">
+    <div class="contact-copy">
+      <p class="eyebrow">Contact Us</p>
+      <h2>Tell us the world you need built.</h2>
+      <p>
+        Share a product idea, a system that needs repair, or a launch that needs a steadier hand.
+        We reply with a clear next step.
+      </p>
+
+      <div class="contact-cards">
+        <a class="contact-card" [href]="'mailto:' + email">
+          <small>Email</small>
+          <strong>{{ email }}</strong>
+        </a>
+        <a class="contact-card" [href]="whatsappUrl" target="_blank" rel="noopener">
+          <small>WhatsApp</small>
+          <strong>{{ phoneDisplay }}</strong>
+        </a>
+      </div>
+
+      <img class="contact-photo" src="assets/contact-desk.jpg" alt="A quiet desk ready for a conversation" />
+    </div>
+
+    <form class="contact-form" (ngSubmit)="sendEnquiry()">
+      <label>
+        Name
+        <input name="name" [(ngModel)]="name" required autocomplete="name" />
+      </label>
+      <label>
+        Email
+        <input name="visitorEmail" type="email" [(ngModel)]="visitorEmail" required autocomplete="email" />
+      </label>
+      <label>
+        Organisation
+        <input name="organisation" [(ngModel)]="organisation" autocomplete="organization" />
+      </label>
+      <label>
+        Message
+        <textarea name="message" rows="5" [(ngModel)]="message" required></textarea>
+      </label>
+      <button class="btn" type="submit">Send enquiry</button>
+      @if (formSent()) {
+        <p class="form-note">Your email app should open with the enquiry addressed to {{ email }}.</p>
+      }
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer" data-animate="footer">
+  <div class="footer-brand">
+    <img src="assets/logo.svg" alt="" width="42" height="42" />
+    <div>
+      <strong>LOKAH</strong>
+      <p>{{ company }}</p>
+    </div>
+  </div>
+  <div>
+    <a [href]="'mailto:' + email">{{ email }}</a>
+    <a [href]="whatsappUrl" target="_blank" rel="noopener">WhatsApp {{ phoneDisplay }}</a>
+  </div>
+</footer>
+
+<a class="whatsapp-float" [href]="whatsappUrl" target="_blank" rel="noopener" aria-label="Chat with LOKAH on WhatsApp">
+  WhatsApp
+</a>
